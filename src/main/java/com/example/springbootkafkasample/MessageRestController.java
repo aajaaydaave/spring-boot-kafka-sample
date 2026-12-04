@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.springbootkafkasample.Message;
+
 @RestController
 public class MessageRestController {
 
@@ -16,11 +18,10 @@ public class MessageRestController {
     public void sendMessage(@RequestBody Message message) {
         sender.send(message.getTopic(), message.getMsg());
     }
+    
+    @PostMapping("/messages/json")
+    public void sendJsonMessage(@RequestBody Message message) {
+        sender.send(message);
+    }
 
-}
-
-@Data
-class Message {
-    private String topic;
-    private String msg;
 }
